@@ -4,7 +4,7 @@
 
 This application is developed mainly on two branches.
 
-* [`prod`](https://github.com/joulev/ezkomment/tree/prod) is the production branch. All code on it should be production ready. The front-end section is deployed to https://ezkomment.joulev.dev. **Never do direct production on `prod`.**
+* [`prod`](https://github.com/joulev/ezkomment/tree/prod) is the production branch. All code on it should be production ready. The front-end section is deployed to https://ezkomment.joulev.dev. **Never do direct development on `prod`.**
 
 * [`main`](https://github.com/joulev/ezkomment/tree/main) is the development branch. This is where you normally push your code. The front-end section is deployed to https://ezkdev.joulev.dev.
 
