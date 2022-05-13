@@ -12,13 +12,13 @@ This application is developed mainly on two branches.
 
 ### Large commits, refactoring, complicated implementation
 
-For relatively large commits or sets of commits (around &gt;50 lines added and/or &gt;50 lines deleted in total, excluding generated files such as `package-lock.json`), they should be made on a separate branch, preferably with a name indicative of the goal/purpose of that (set of) commits (e.g. `google-auth-integration`).
+For relatively large commits or sets of commits (around &ge;50 lines added and/or &ge;50 lines deleted in total, excluding generated files such as `package-lock.json`), they should be made on a separate branch, preferably with a name indicative of the goal/purpose of that (set of) commits (e.g. `google-auth-integration`).
 
 Afterwards, pull requests should be opened for them to be merged into `main`. They should only be merged if they have been approved by the developer in charge of that field: @joulev for front-end matters and @VietAnh1010 for back-end matters.
 
 In case the author is a core developer and he worked on the field he is in charge of, code review is not required; however the PR should only be merged after a self-reviewing session after a cool-down (about 3 hours or more) period.
 
-PR should be merged *by rebasing*. Why? My personal preference &ndash; I don't link merged commits with 1000 lines added and 500 lines deleted.
+PR should be merged *by rebasing*. Why? My personal preference &ndash; I don't like merged commits with 1000 lines added and 500 lines deleted, they are a nightmare to look at after merging, also you can't simply `git revert`.
 
 ### Smaller commits
 
