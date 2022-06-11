@@ -72,6 +72,8 @@ user, then adds `Authorization: Bearer ${idToken}` to the header of the requests
 > Note: The following endpoints are not fully implemented; as the data models of sites, pages and
 > comments may be changed for better performance/cleaner design.
 
+## Handle Sites
+
 `GET` /users/{uid}/sites
 
 List all sites of a user. Only basic information will be sent back.
@@ -79,8 +81,6 @@ List all sites of a user. Only basic information will be sent back.
 | Path Parameter | Description                           |
 | -------------- | ------------------------------------- |
 | uid            | _string_<br/> The unique ID of a user |
-
-## Handle Sites
 
 `GET` /sites/{siteId}
 
@@ -90,6 +90,14 @@ List all sites of a user. Only basic information will be sent back.
 
 ## Handle Pages
 
+`GET` /sites/{siteId}/pages
+
+List all pages of a site. Only basic information will be sent back.
+
+| Path Parameter | Description                           |
+| -------------- | ------------------------------------- |
+| siteId         | _string_<br/> The unique ID of a site |
+
 `GET` /pages/{pageId}
 
 `PUT` /pages/{pageId}
@@ -98,6 +106,14 @@ List all sites of a user. Only basic information will be sent back.
 
 ## Handle Comments (in pages)
 
-`PUT` /pages/{pageId}/comments/{commentId}
+`GET` /pages/{pageId}/comments
 
-`DELETE` /pages/{pageId}/comments/{commentId}
+List all comments in a page.
+
+| Path Parameter | Description                           |
+| -------------- | ------------------------------------- |
+| pageId         | _string_<br/> The unique ID of a page |
+
+`PUT` /comments/{commentId}
+
+`DELETE` /comments/{commentId}
