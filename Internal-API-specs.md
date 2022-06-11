@@ -11,7 +11,7 @@ All requests must be encoded as JSON with the `Content-Type: application/json` h
 ## Successful Responses
 
 All successful responses will contain a `message` and optional `data`, which is a JSON object,
-or an JSON array in case multiple records are read.
+or a JSON array in case multiple records are read.
 
 ```json
 {
@@ -26,8 +26,7 @@ or an JSON array in case multiple records are read.
 
 ## Failed Responses
 
-All failed responses will contain a `message` and an `error` that contains the error message. (This
-design is planned to be changed).
+All failed responses will contain an `error` that contains the error message.
 
 # Endpoints
 
@@ -43,9 +42,9 @@ Gets the basic information of a user.
 
 #### **Response Data**
 
-See `UserRecord` in Firebase Admin SDK (Unnecessary properties will be removed, in the future).
+See `UserRecord` in Firebase Admin SDK (Unnecessary properties will be removed in the future).
 
-`POST` /users/{uid}
+`PUT` /users/{uid}
 
 Updates the basic information of a user. This endpoint is protected, only authorized requests are
 handled. To authorize the request, calls `user.getIdToken()` to get the id token of the user, then
@@ -85,20 +84,20 @@ List all sites of a user. Only basic information will be sent back.
 
 `GET` /sites/{siteId}
 
-`POST` /sites/{siteId}
+`PUT` /sites/{siteId}
 
-`DELTE` /sites/{siteId}
+`DELETE` /sites/{siteId}
 
 ## Handle Pages
 
 `GET` /pages/{pageId}
 
-`POST` /pages/{pageId}
+`PUT` /pages/{pageId}
 
-`DELTE` /pages/{pageId}
+`DELETE` /pages/{pageId}
 
 ## Handle Comments (in pages)
 
-`POST` /pages/{pageId}/comments/{commentId}
+`PUT` /pages/{pageId}/comments/{commentId}
 
-`DELTE` /pages/{pageId}/comments/{commentId}
+`DELETE` /pages/{pageId}/comments/{commentId}
