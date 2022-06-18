@@ -1,14 +1,22 @@
 # API
 
-Ezkomment's API follows REST conventions. All endpoints live under the URL `https://ezkdev.joulev.dev/api`.
+ezkomment's API follows REST conventions. All endpoints live under the URL https://ezkdev.joulev.dev/api (dev branch) or https://ezkomment.joulev.dev/api (production branch).
 
-# Basics
+## Basics
 
-## Content Type
+### Content Type
 
-All requests must be encoded as JSON with the `Content-Type: application/json` header. Responses from the API are encoded as JSON as well. Other encodings are not supported.
+All requests must be encoded as JSON with the `Content-Type: application/json` header, except otherwise explicitly noted. Responses from the API are encoded as JSON as well.
 
-## Successful Responses
+### Protected Routes
+
+Routes that require user authentication require an authorisation HTTP header:
+
+```http
+Authorization: Bearer <idToken>
+```
+
+### Successful Responses
 
 All successful responses will contain a `message` and optional `data`, which is a JSON object,
 or a JSON array in case multiple records are read.
@@ -24,7 +32,7 @@ or a JSON array in case multiple records are read.
 }
 ```
 
-## Failed Responses
+### Failed Responses
 
 All failed responses will contain an `error` that contains the error message. We shall follow the
 normal HTTP reponse status code conventions:
@@ -39,144 +47,102 @@ normal HTTP reponse status code conventions:
 - 404: When a resource cannot be found.
 - 500: If some unexcepted errors happened. The error will also be logged (only in production mode).
 
-# Endpoints
+## Endpoints
 
-## Handle Users
+### Handle Users
 
-`GET` /users/{uid}
+#### GET `/users/:uid` (protected)
 
 Gets the basic information of a user.
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| uid            | The unique id of a user |
-
-**Response Data**
+##### Response
 
 See `UserRecord` in Firebase Admin SDK (Unnecessary properties will be removed in the future).
 
-`PUT` /users/{uid}
+#### PUT `/users/:uid`
 
-Updates the basic information of a user. This endpoint is protected, only authorized requests are
-handled. To authorize the request, calls `user.getIdToken()` to get the id token of the user, then
-adds `Authorization: Bearer ${idToken}` to the header of the requests.
+Updates the basic information of a user.
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| uid            | The unique id of a user |
+##### Body
 
-| Body Parameter         | Description                                |
-| ---------------------- | ------------------------------------------ |
-| displayName (optional) | _string_<br/> The display name of the user |
-| photoURL (optional)    | _string_<br/> The user's photo URL         |
+* `displayName` (`string`) The display name of the user
 
-`DELETE` /users/{uid}
+#### `PUT` /users/:uid/photo
 
-Deletes a user and _ALL_ information related to them. This endpoint is protected, only authorized
-requests are handled. To authorize the request, calls `user.getIdToken()` to get the id token of the
-user, then adds `Authorization: Bearer ${idToken}` to the header of the requests.
+Uploads a photo for a particular user. The body of a request sent to this endpoint should be encoded as `multipart/form-data`. The public URL is also automatically used to update the Firebase user.
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| uid            | The unique id of a user |
+##### Body
 
-`POST` /users/{uid}/photo
+* `photo` (file from `multipart/form-data`) The user photo
 
-Uploads a photo for a particular user. The body of a request sent to this endpoint should be encoded as `form-data`.
-Associated key with the uploaded file is `photo`.
+##### Response
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| uid            | The unique id of a user |
+* `photoURL` (`string`) The public URL of the user's photo
 
-| Response Data | Description                               |
-| ------------- | ----------------------------------------- |
-| photoURL      | _string_<br/> The URL of the user's photo |
+#### DELETE `/users/:uid`
 
-## Handle Sites
+Deletes a user and _ALL_ information related to them.
 
-`GET` /users/{uid}/sites
+### Handle Sites
 
-Lists all sites of a user. An array of records will be sent back (see the reponse data for a `GET` request on `/sites/{siteId}`).
+#### GET `/users/:uid/sites`
 
-| Path Parameter | Description                           |
-| -------------- | ------------------------------------- |
-| uid            | _string_<br/> The unique id of a user |
+Lists all sites of a user. An array of records will be sent back (see the reponse data for a `GET` request on `/sites/:siteId`).
 
-`POST` /users/{uid}/sites
+#### POST `/users/:uid/sites`
 
 Creates a new site for a particular user.
 
-| Path Parameter | Description                       |
-| -------------- | --------------------------------- |
-| uid            | The unique id of the site's owner |
+##### Body
 
-| Body Parameter     | Description                                                      |
-| ------------------ | ---------------------------------------------------------------- |
-| name               | _string_<br/> The display name of the site. Must not be empty    |
-| domain             | _string_<br/> The domain of the site. Must be a valid URL string |
-| iconURL (optional) | _string OR null_<br/> The URL of the site's icon                 |
+* `name` (`string`) The display name of the site. Must not be empty
+* `domain` (`string`) The domain of the site. Must be a valid URL string
 
-| Response Data | Description                                         |
-| ------------- | --------------------------------------------------- |
-| id            | _string_<br/> The auto-generated id of the new site |
+##### Response
 
-> Note: I plan to remove the `iconURL` property. The site's icon must be uploaded through `/sites/{siteId}/icon`.
+* `id` (string) The auto-generated id of the new site
 
-`GET` /sites/{siteId}
+#### GET `/sites/:siteId`
 
 Gets the basic information of a site.
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| siteId         | The unique id of a site |
+##### Response
 
-| Response Data | Description                                                                               |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| id            | _string_<br/> The id of the site                                                          |
-| name          | _string_<br/> The name of the site                                                        |
-| domain        | _string_<br/> The domain of the site                                                      |
-| iconURL       | _string OR null_<br/> The URL of the site's icon. `null` means that there is no icon yet. |
+* `id`      (`string`) The id of the site
+* `name`    (`string`) The name of the site
+* `domain`  (`string`) The domain of the site
+* `iconURL` (`string | null`) The URL of the site's icon. `null` means that there is no icon yet.
 
 > Note: Some other properties (page count, number of comments that need approval) will be added in the future.
 
-`PUT` /sites/{siteId}
+#### PUT `/sites/:siteId`
 
 Updates a site. Site's domain cannot be updated (how will the pages be handled in that case?).
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| siteId         | The unique id of a site |
+##### Body
 
-| Body Parameter | Description                                                                        |
-| -------------- | ---------------------------------------------------------------------------------- |
-| name           | _string_<br/> The name of the site. Must be non-empty                              |
-| iconURL        | _string OR null_<br/> The URL of the site's icon. If not null, must be a valid URL |
+* `name` (`string`) The name of the site. Must be non-empty
 
-`DELETE` /sites/{siteId}
+#### POST `/sites/:siteId/icon`
+
+Uploads an icon for a site. The body of a request sent to this endpoint should be encoded as `multipart/form-data`.
+Associated key with the uploaded file is `icon`.
+
+##### Body
+
+* `icon` (a file from `multipart/form-data`) The icon
+
+##### Response
+
+* `iconURL` (`string`) The URL of the site's icon
+
+#### DELETE `/sites/:siteId`
 
 Deletes a site and _ALL_ associated information with it (pages, comments).
 
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| siteId         | The unique id of a site |
+### Handle Pages
 
-`POST` /sites/{siteId}/icon
-
-Uploads an icon for a site. The body of a request sent to this endpoint should be encoded as `form-data`.
-Associated key with the uploaded file is `icon`.
-
-| Path Parameter | Description             |
-| -------------- | ----------------------- |
-| siteId         | The unique id of a site |
-
-| Response Data | Description                              |
-| ------------- | ---------------------------------------- |
-| iconURL       | _string_<br/> The URL of the site's icon |
-
-## Handle Pages
-
-`GET` /sites/{siteId}/pages
+#### GET `/sites/:siteId/pages`
 
 List all pages of a site. An array of records will be sent back (see the reponse data for a `GET` request on `/pages/{pageId}`).
 
@@ -184,7 +150,7 @@ List all pages of a site. An array of records will be sent back (see the reponse
 | -------------- | ----------------------- |
 | siteId         | The unique id of a site |
 
-`POST` /sites/{siteId}/pages
+#### POST `/sites/:siteId/pages`
 
 Creates a new page for a site. The request fails if the site does not exist.
 
@@ -202,7 +168,7 @@ Creates a new page for a site. The request fails if the site does not exist.
 | ------------- | ----------------------------------------------- |
 | id            | _string_<br/> The auto-generated id of the page |
 
-`GET` /pages/{pageId}
+#### GET `/pages/:pageId`
 
 Gets the basic information of a page.
 
@@ -219,13 +185,13 @@ Gets the basic information of a page.
 
 > Note: Some other properties (comment count, number of comments that need approval, etc.) will be added in the future.
 
-`PUT` /pages/{pageId}
+#### PUT `/pages/:pageId`
 
-`DELETE` /pages/{pageId}
+#### DELETE `/pages/:pageId`
 
-## Handle Comments (in pages)
+### Handle Comments (in pages)
 
-`GET` /pages/{pageId}/comments
+#### GET `/pages/:pageId/comments`
 
 List all comments in a page.
 
@@ -233,6 +199,6 @@ List all comments in a page.
 | -------------- | ----------------------- |
 | pageId         | The unique id of a page |
 
-`PUT` /comments/{commentId}
+#### PUT `/comments/:commentId`
 
-`DELETE` /comments/{commentId}
+#### DELETE `/comments/:commentId`
