@@ -227,7 +227,7 @@ Lists all comments of a page.
 > Note: This endpoint is not necessary. It will be kept at the moment.
 
 
-#### **PUT** `/comments/`
+#### **PUT** `/comments`
 
 Creates a new comment.
 
