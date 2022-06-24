@@ -59,7 +59,7 @@ Gets the basic information and lists all site of a user.
 
 ##### Response
 
-A `UserRecord`, defined in Firebase Admin SDK (Unnecessary properties will be removed in the future) and a `Site` array. The main properties are:
+A `UserRecord`, defined in Firebase Admin SDK (Unnecessary properties will be removed in the future) and a `Site` array. Some main properties are:
 
 * `email`       (`string`) The email address of the user
 * `displayName` (`string`) The display name of the user
@@ -105,11 +105,10 @@ Lists all sites of a user. An array of records will be sent back.
 
 #### **POST** `/sites` (protected) 
 
-Creates a new site for a particular user.
+Creates a new site for a particular user (The `uid` will be extracted from the decoded id token, therefore `uid` is no longer required for the request body).
 
 ##### Body
 
-* `uid`    (`string`) The id of the owner of the site.
 * `name`   (`string`) The display name of the site. Must not be empty
 * `domain` (`string`) The domain of the site. Must be a valid URL string
 
