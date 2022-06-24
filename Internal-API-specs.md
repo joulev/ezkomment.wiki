@@ -97,12 +97,6 @@ Deletes a user and _ALL_ information related to them.
 ### Handle Sites
 
 
-#### **GET** `/users/:uid/sites` (protected)
-
-Lists all sites of a user. An array of records will be sent back.
-> Note: This endpoint is not necessary. It will be kept at the moment.
-
-
 #### **POST** `/sites` (protected) 
 
 Creates a new site for a particular user (The `uid` will be extracted from the decoded id token, therefore `uid` is no longer required for the request body).
@@ -164,11 +158,6 @@ Deletes a site and _ALL_ associated information with it (pages, comments).
 
 ### Handle Pages
 
-#### **GET** `/sites/:siteId/pages` (protected)
-
-Lists all pages of a site. An array of records will be sent back.
-> Note: This endpoint is not necessary. It will be kept at the moment.
-
 
 #### **POST** `/pages` (protected)
 
@@ -177,7 +166,7 @@ Creates a new page.
 ##### Body
 
 * `siteId`      (`string`)  The id of site site which contains this page
-* `name`        (`string`)  The name of the page
+* `title`       (`string`)  The title of the page
 * `url`         (`string`)  The url of the page
 * `autoApprove` (`boolean`) The auto-approve configuration of the page
 
@@ -194,7 +183,7 @@ Gets the information of a page, and lists its comments.
 
 * `id`                  (`string`) The id of the page
 * `url`                 (`string`) The url of the page
-* `name`                (`string`) The name of the page
+* `title`               (`string`) The title of the page
 * `autoApprove`         (`boolean`) The auto-approve configuration of the page
 * `totalCommentCount`   (`number`) The total number of comments of the page
 * `pendingCommentCount` (`number`) The number of pending comments of the page
@@ -208,7 +197,7 @@ Updates a page.
 ##### Body
 
 * `url`         (`string`) The url of the page
-* `name`        (`string`) The name of the page
+* `title`       (`string`) The title of the page
 * `autoApprove` (`boolean`) The auto-approve configuration of the page
 
 
@@ -218,12 +207,6 @@ Delete a page and _ALL_ associated information with it (comments).
 
 
 ### Handle Comments
-
-
-#### **GET** `/pages/:pageId/comments`
-
-Lists all comments of a page.
-> Note: This endpoint is not necessary. It will be kept at the moment.
 
 
 #### **PUT** `/comments`
