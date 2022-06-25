@@ -35,16 +35,17 @@ or a JSON array in case multiple records are read.
 ### Failed Responses
 
 All failed responses will contain an `error` that contains the error message. We shall follow the
-normal HTTP reponse status code conventions:
+normal HTTP response status code conventions:
 
-- `201`: When resource was created.
 - `200`: When a request succeeded.
+- `201`: When resource was created.
 - `400`:
-  - If a request contains invalid data (for example: empty display name).
+  - If a request contains invalid data (empty display name, etc.).
   - If the body of a `PUT` request to update some information is empty (this is to avoid unnecessary writes to the database).
-- `403`: For endpoints which is protected by JWT authentication, if the JWT token is invalid
-  (no Bearer, missing charaters, etc.).
+- `403`: For endpoints that are protected by JWT authentication, if the JWT token is invalid
+  (no Bearer, missing characters, etc.).
 - `404`: When a resource cannot be found.
+- `409`: When the requests were received, but cannot be executed to ensure the consistency of the logic (duplicated name for site, etc.).
 - `500`: If some unexcepted errors happened. The error will also be logged (only in production mode).
 
 ## Endpoints
@@ -140,7 +141,7 @@ Updates a site.
 #### **PUT** `/sites/:siteId/icon` (protected)
 
 Uploads an icon for a site. The body of a request sent to this endpoint should be encoded as `multipart/form-data`.
-Associated key with the uploaded file is `icon`.
+The associated key with the uploaded file is `icon`.
 
 ##### Body
 
@@ -165,7 +166,7 @@ Creates a new page.
 
 ##### Body
 
-* `siteId`      (`string`)  The id of site site which contains this page
+* `siteId`      (`string`)  The id of site which contains this page
 * `title`       (`string`)  The title of the page
 * `url`         (`string`)  The url of the page
 * `autoApprove` (`boolean`) The auto-approve configuration of the page
