@@ -1,14 +1,12 @@
-# API
-
 ezkomment's API follows REST conventions. All endpoints live under the URL https://ezkdev.joulev.dev/api (dev branch) or https://ezkomment.joulev.dev/api (production branch).
 
-## Basics
+# Basics
 
-### Content Type
+## Content Type
 
 All requests must be encoded as JSON with the `Content-Type: application/json` header, except otherwise explicitly noted. Responses from the API are encoded as JSON as well.
 
-### Protected Routes
+## Protected Routes
 
 Routes that require user authentication require an authorisation HTTP header:
 
@@ -16,7 +14,7 @@ Routes that require user authentication require an authorisation HTTP header:
 Authorization: Bearer <idToken>
 ```
 
-### Successful Responses
+## Successful Responses
 
 All successful responses will contain a `message` and optional `data`, which is a JSON object,
 or a JSON array in case multiple records are read.
@@ -32,7 +30,7 @@ or a JSON array in case multiple records are read.
 }
 ```
 
-### Failed Responses
+## Failed Responses
 
 All failed responses will contain an `error` that contains the error message. We shall follow the
 normal HTTP response status code conventions:
@@ -48,17 +46,17 @@ normal HTTP response status code conventions:
 - `409`: When the requests were received, but cannot be executed to ensure the consistency of the logic (duplicated name for site, etc.).
 - `500`: If some unexcepted errors happened. The error will also be logged (only in production mode).
 
-## Endpoints
+# Endpoints
 
 
-### Handle Users
+## Handle Users
 
 
-#### **GET** `/users/:uid` (protected)
+### **GET** `/users/:uid` (protected)
 
 Gets the basic information and lists all site of a user.
 
-##### Response
+#### Response
 
 A `UserRecord`, defined in Firebase Admin SDK (Unnecessary properties will be removed in the future) and a `Site` array. Some main properties are:
 
@@ -68,55 +66,55 @@ A `UserRecord`, defined in Firebase Admin SDK (Unnecessary properties will be re
 * `sites`       (`Site[]`) An array of the user's sites
 
 
-#### **PUT** `/users/:uid` (protected)
+### **PUT** `/users/:uid` (protected)
 
 Updates the basic information of a user.
 
-##### Body
+#### Body
 
 * `displayName` (`string`) The display name of the user
 
 
-#### **PUT** `/users/:uid/photo` (protected)
+### **PUT** `/users/:uid/photo` (protected)
 
 Uploads a photo for a particular user. The body of a request sent to this endpoint should be encoded as `multipart/form-data`. The public URL is also automatically used to update the Firebase user.
 
-##### Body
+#### Body
 
 * `photo` (file from `multipart/form-data`) The user photo
 
-##### Response
+#### Response
 
 * `photoURL` (`string`) The public URL of the user's photo
 
 
-#### **DELETE** `/users/:uid` (protected)
+### **DELETE** `/users/:uid` (protected)
 
 Deletes a user and _ALL_ information related to them.
 
 
-### Handle Sites
+## Handle Sites
 
 
-#### **POST** `/sites` (protected) 
+### **POST** `/sites` (protected) 
 
 Creates a new site for a particular user (The `uid` will be extracted from the decoded id token, therefore `uid` is no longer required for the request body).
 
-##### Body
+#### Body
 
 * `name`   (`string`) The display name of the site. Must not be empty
 * `domain` (`string`) The domain of the site. Must be a valid URL string
 
-##### Response
+#### Response
 
 * `id` (`string`) The auto-generated id of the new site
 
 
-#### **GET** `/sites/:siteId` (protected)
+### **GET** `/sites/:siteId` (protected)
 
 Gets the information, and lists all pages of a site.
 
-##### Response
+#### Response
 
 * `id`                  (`string`) The id of the site
 * `name`                (`string`) The name of the site. Must be non-empty
@@ -128,59 +126,59 @@ Gets the information, and lists all pages of a site.
 * `pages`               (`Page[]`) An array of pages
 
 
-#### **PUT** `/sites/:siteId` (protected)
+### **PUT** `/sites/:siteId` (protected)
 
 Updates a site.
 
-##### Body
+#### Body
 
 * `name`    (`string`) The name of the site. Must be non-empty
 * `domain`  (`string`) The domain of the site. Must be a valid URL
 
 
-#### **PUT** `/sites/:siteId/icon` (protected)
+### **PUT** `/sites/:siteId/icon` (protected)
 
 Uploads an icon for a site. The body of a request sent to this endpoint should be encoded as `multipart/form-data`.
 The associated key with the uploaded file is `icon`.
 
-##### Body
+#### Body
 
 * `icon` (a file from `multipart/form-data`) The icon
 
-##### Response
+#### Response
 
 * `iconURL` (`string`) The URL of the site's icon
 
 
-#### **DELETE** `/sites/:siteId` (protected)
+### **DELETE** `/sites/:siteId` (protected)
 
 Deletes a site and _ALL_ associated information with it (pages, comments).
 
 
-### Handle Pages
+## Handle Pages
 
 
-#### **POST** `/pages` (protected)
+### **POST** `/pages` (protected)
 
 Creates a new page.
 
-##### Body
+#### Body
 
 * `siteId`      (`string`)  The id of site which contains this page
 * `title`       (`string`)  The title of the page
 * `url`         (`string`)  The url of the page
 * `autoApprove` (`boolean`) The auto-approve configuration of the page
 
-##### Response
+#### Response
 
 * `id` (`string`) The auto-generated id of the page
 
 
-#### **GET** `/pages/:pageId` (protected)
+### **GET** `/pages/:pageId` (protected)
 
 Gets the information of a page, and lists its comments.
 
-##### Response
+#### Response
 
 * `id`                  (`string`) The id of the page
 * `url`                 (`string`) The url of the page
@@ -191,41 +189,41 @@ Gets the information of a page, and lists its comments.
 * `comments`            (`Comment[]`) The comments of the page
 
 
-#### **PUT** `/pages/:pageId` (protected)
+### **PUT** `/pages/:pageId` (protected)
 
 Updates a page.
 
-##### Body
+#### Body
 
 * `url`         (`string`) The url of the page
 * `title`       (`string`) The title of the page
 * `autoApprove` (`boolean`) The auto-approve configuration of the page
 
 
-#### **DELETE** `/pages/:pageId` (protected)
+### **DELETE** `/pages/:pageId` (protected)
 
 Delete a page and _ALL_ associated information with it (comments).
 
 
-### Handle Comments
+## Handle Comments
 
 
-#### **PUT** `/comments`
+### **PUT** `/comments`
 
 Creates a new comment.
 
-##### Body
+#### Body
 
 * `pageId` (`string`) The id of the page which contains this comment
 * `author` (`string | null`) The author of the comment. `null` means that the author is anonymous (may be removed)
 * `text`   (`string`) The content of the comment
 
-##### Response
+#### Response
 
 * `id`   (`string`) The id of the comment
 * `date` (`Timestamp`) The data when the comment was created
 
 
-#### **DELETE** `/comments/:commentId`
+### **DELETE** `/comments/:commentId`
 
 Deletes a comment.
