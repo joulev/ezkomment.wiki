@@ -155,6 +155,22 @@ The associated key with the uploaded file is `icon`.
 Deletes a site and _ALL_ associated information with it (pages, comments).
 
 
+### **GET** `/sites/:siteId/customisation (protected)
+
+Gets the customisation of a site.
+
+#### Response
+
+* `customisation` (`string`) The customisation's content
+
+### **PUT** `/sites/:siteId/customisation (protected)
+
+Creates or updates the customisation of a site.
+
+#### Body
+
+* `customisation` (`string`) The customisation's content
+
 ## Handle Pages
 
 
